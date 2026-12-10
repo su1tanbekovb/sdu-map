@@ -108,6 +108,11 @@ $("#p-profile").onsubmit=async e=>{e.preventDefault();const u=ST.me,o=Object.fro
 function renderAll(){renderUser();renderEvents();renderFriends();renderProfile()}
 
 /* ---------- Start ---------- */
+/* light / dark theme (light by default, the choice is remembered) */
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("sdu_theme",t)}catch(e){}
+ const b=$("#theme");b.textContent=t=="dark"?"☀️":"🌙";b.title=t=="dark"?"Switch to light theme":"Switch to dark theme"}
+$("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");
+setTheme(document.documentElement.dataset.theme||"light");
 addEventListener("resize",fitAll);
 document.querySelector(".hint").innerHTML=api.mode=="supabase"?"Log in with your email and password. Admins are chosen by the site owner in the database.":"Demo accounts — admin: admin@sdu.edu.kz / admin123 · student: student@sdu.edu.kz / student123. In demo mode only the demo admin can create events.";
 draw();fitAll();renderAll();
